@@ -10,11 +10,5 @@
     "directory": "./.cloudflare-dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  },
-  "routes": [
-    {
-      "pattern": "rail-apps.mgq.app",
-      "custom_domain": true
-    }
-  ]
+  }
 }

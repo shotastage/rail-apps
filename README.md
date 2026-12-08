@@ -106,7 +106,7 @@ GitHub Pagesは既存の `python3 tools/build.py` と `python3 tools/check.py` �
 python3 tools/build_cloudflare.py
 ```
 
-公開URLの末尾スラッシュと、存在しないパスへの404応答は `wrangler.jsonc` で設定しています。
+公開URLの末尾スラッシュと、存在しないパスへの404応答は `wrangler.jsonc` で設定しています。独自ドメイン `rail-apps.mgq.app` との接続は、Cloudflareダッシュボードの `rail-apps` Worker の「ドメイン」で管理します。
 
 ## 生成済みファイルの更新
 

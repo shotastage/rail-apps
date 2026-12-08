@@ -5,3 +5,4 @@ preview-*.jpg
 .DS_Store
 preview/
 preview-*/
+.cloudflare-dist/

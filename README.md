@@ -96,6 +96,18 @@ SITE_ORIGIN=https://rail-apps.example python3 tools/build_vercel.py
 
 GitHub Pagesは既存の `python3 tools/build.py` と `python3 tools/check.py` を使用します。
 
+## Cloudflare Workersでの公開
+
+`shotastage/rail-apps` の `main` をWorkers Buildsに接続し、デプロイコマンドに `npx --yes wrangler@4.169.0 deploy` を指定します。Wranglerは `tools/build_cloudflare.py` を実行し、本番ドメイン `https://rail-apps.mgq.app` 向けのページを `.cloudflare-dist/` へ生成してから、日英20ページのリンク・画像・メタデータを検証します。アプリケーションの環境変数は不要です。
+
+生成結果を手元で確認する場合は、リポジトリのルートで以下を実行します。
+
+```sh
+python3 tools/build_cloudflare.py
+```
+
+公開URLの末尾スラッシュと、存在しないパスへの404応答は `wrangler.jsonc` で設定しています。
+
 ## 生成済みファイルの更新
 
 ソースの編集後は `python3 tools/build.py` と `python3 tools/check.py` を実行し、変更したソースと `dist/` の両方をコミットしてください。GitHub Actionsでも再生成し、コミット済み生成物との差分を確認します。Vercel用ビルド後にコミットする場合は、先に通常の `tools/build.py` でGitHub Pages用の生成物に戻してください。

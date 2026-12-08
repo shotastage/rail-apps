@@ -1,0 +1,14 @@
+{
+  "name": "rail-apps",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {
+    "command": "python3 tools/build_cloudflare.py"
+  },
+  "assets": {
+    "directory": "./.cloudflare-dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
